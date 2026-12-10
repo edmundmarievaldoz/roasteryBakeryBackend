@@ -23,13 +23,14 @@ model.buildReadQuery = (req, variant) => {
     // Build and return query -------------------
 
     let where = '';
+    const order = 'ORDER BY ingredients.ingredientName'; // alphabetical, for the New Recipe dropdown
 
     switch (variant) {
         case 'primary':
             where = 'WHERE ingredients.ingredientID = :ID';
             break;
     }
-    return `SELECT ${fields.join(', ')} FROM ${table} ${where}`;
+    return `SELECT ${fields.join(', ')} FROM ${table} ${where} ${order}`;
 }
 
 export default model;

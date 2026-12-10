@@ -38,7 +38,9 @@ Express 5 REST API using ES modules. Each resource is a model, a router, and a m
 - `read` binds the id as `:ID` for every variant, so the `WHERE` clause must use that name.
 - `get` and `post` always respond with an array, including for single-record lookups. List and filter reads return 200 with `[]` when there are no rows; only the `'primary'` variant returns 404 `{ message }`.
 - Every error response is a JSON object `{ message }`.
-- `POST /api/recipes` has a bespoke validator in `recipe-router.js` that runs before the generic POST: `recipeName` must be a non-empty string (trimmed), and `recipeCreatedBy` must be a positive integer of an existing user (400 otherwise), because `recipes.recipeCreatedBy` is `NOT NULL`.
+- `POST /api/recipes` has a bespoke handler in `recipe-router.js` that replaces the generic POST (it never calls `next()`). Body: `{ recipeName, recipeCreatedBy, ingredients: [{ ingredientID, ingredientQuantity }] }`. It returns 400 for bad data (name empty after trim or over 100 characters, creator not a positive integer or not an existing user, `ingredients` empty, an `ingredientID` that is invalid, repeated or unknown, a quantity outside `model.minIngredientQuantity`–`model.maxIngredientQuantity`), and 403 if the creator's role is not in `model.creatorRoles` (NFR-09). It inserts the recipe and all its ingredients in one transaction and rolls back on any error (NFR-12). A duplicate name (`ER_DUP_ENTRY` on the `UNIQUE recipeName`) returns 409. On success it returns 201 with the new recipe in the `GET /:id` shape. The status is never sent, so the database default `'Pending'` applies.
+- `recipeingredients` has `UNIQUE (recipeID, ingredientID)` and `CHECK (ingredientQuantity > 0)` (added in Sprint 3). The generic `POST /api/recipeingredients` has no role check, but these rules still block duplicates and quantities that are not positive.
+- `GET /api/ingredients` is sorted by `ingredientName` (the New Recipe dropdown relies on this).
 - The CORS middleware in `app.js` does not set `Access-Control-Allow-Methods`, so browser clients will fail preflight for `PUT` or `DELETE` until it does.
 
 ## Version Control
