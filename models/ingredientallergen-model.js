@@ -1,7 +1,6 @@
 const model = {};
 
 model.table = "ingredientallergens";
-model.fields = ["ingredientAllergenID", "ingredientID", "allergenID"];
 
 model.buildReadQuery = (req, variant) => {
     let table = model.table;
@@ -13,10 +12,10 @@ model.buildReadQuery = (req, variant) => {
 
     // Resolving Foreign Keys -------------------
     table = `(${table} LEFT JOIN ingredients ON ingredientallergens.ingredientID = ingredients.ingredientID)`;
-    fields = [...fields, "ingredientName AS ingredientName"];
+    fields = [...fields, "ingredients.ingredientName"];
 
     table = `(${table} LEFT JOIN allergens ON ingredientallergens.allergenID = allergens.allergenID)`;
-    fields = [...fields, "allergenName AS allergenName"];
+    fields = [...fields, "allergens.allergenName"];
 
     // Build and return query -------------------
 

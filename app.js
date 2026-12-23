@@ -9,7 +9,7 @@ import recipeReviewRouter from "./routers/recipereview-router.js";
 import userRouter from "./routers/user-router.js";
 
 // Configure  express app ----------------
-const app = new express();
+const app = express();
 
 // Configure middleware ------------------
 app.use(express.json());
@@ -21,8 +21,6 @@ app.use(function (req, res, next) {
   );
   next();
 });
-
-// Controllers ---------------------------
 
 // Endpoints -----------------------------
 app.use("/api/allergens", allergenRouter);

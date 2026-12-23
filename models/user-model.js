@@ -1,13 +1,6 @@
 const model = {};
 
 model.table = "users";
-model.fields = [
-  "userID",
-  "userFirstName",
-  "userLastName",
-  "userEmail",
-  "userRoleID",
-];
 
 model.buildReadQuery = (req, variant) => {
   let table = model.table;
@@ -21,7 +14,7 @@ model.buildReadQuery = (req, variant) => {
 
   // Resolving Foreign Keys -------------------
   table = `(${table} LEFT JOIN roles ON users.userRoleID = roles.roleID)`;
-  fields = [...fields, "roleName AS roleName"];
+  fields = [...fields, "roles.roleName"];
   // Build and return query -------------------
 
   let where = "";

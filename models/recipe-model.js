@@ -1,12 +1,6 @@
 const model = {};
 
 model.table = "recipes";
-model.fields = [
-  "recipes.recipeID",
-  "recipes.recipeName",
-  "recipes.recipeStatus",
-  "recipes.recipeCreatedBy",
-];
 model.statuses = ["Pending", "Approved", "Rejected"];
 model.creatorRoles = ["Head Roaster / R&D Chef"]; // roles allowed to create recipes (NFR-09)
 // recipeingredients.ingredientQuantity is decimal(10,2): values below 0.01 would round to 0

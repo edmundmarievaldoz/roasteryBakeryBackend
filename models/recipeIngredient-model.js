@@ -1,12 +1,6 @@
 const model = {};
 
 model.table = "recipeingredients";
-model.fields = [
-  "recipeIngredientID",
-  "recipeID",
-  "ingredientID",
-  "ingredientQuantity",
-];
 
 model.buildCreateQuery = (req) => {
   return `INSERT INTO ${model.table} SET
@@ -27,10 +21,10 @@ model.buildReadQuery = (req, variant) => {
   // Resolving Foreign Keys -------------------
 
   table = `(${table} LEFT JOIN recipes ON recipeingredients.recipeID = recipes.recipeID)`;
-  fields = [...fields, "recipeName AS recipeName"];
+  fields = [...fields, "recipes.recipeName"];
 
   table = `(${table} LEFT JOIN ingredients ON recipeingredients.ingredientID = ingredients.ingredientID)`;
-  fields = [...fields, "ingredientName AS ingredientName"];
+  fields = [...fields, "ingredients.ingredientName"];
 
   // Build and return query -------------------
 
