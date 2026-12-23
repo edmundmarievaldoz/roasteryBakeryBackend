@@ -1,7 +1,6 @@
 const model = {};
 
 model.table = 'allergens';
-model.fields = ['allergenID', 'allergenName']
 
 model.buildReadQuery = (req, variant) => {
     let table = model.table;

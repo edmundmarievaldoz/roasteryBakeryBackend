@@ -1,14 +1,6 @@
 const model = {};
 
 model.table = "recipereviews";
-model.fields = [
-  "recipeReviewID",
-  "recipeID",
-  "reviewerID",
-  "reviewStatus",
-  "reviewComment",
-  "reviewDate",
-];
 model.reviewStatuses = ["Approved", "Rejected"];
 
 // Review creation (POST /api/recipereviews) --------

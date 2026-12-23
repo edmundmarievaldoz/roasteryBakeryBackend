@@ -13,7 +13,7 @@ There is no build step, linter, or test suite configured.
 
 The app needs a local MySQL server with a `roasterybakery` database, reachable at `localhost:3306` as `root` with an empty password (hardcoded in `database.js`). If the connection fails, the process logs the error and exits.
 
-The schema is not in this repo. Table and column names can only be inferred from the SQL in `models/`.
+`database/schema.sql` holds the full structure (tables, keys, foreign keys, CHECK rules) and fictional seed data. To rebuild, create an empty database in phpMyAdmin, select it, and import the file. It only creates (no CREATE DATABASE, USE or DROP), so it cannot overwrite existing data. Any change to the live database must also be made in `schema.sql`, so the two stay in step.
 
 ## Architecture
 

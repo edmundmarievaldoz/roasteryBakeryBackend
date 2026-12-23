@@ -1,7 +1,6 @@
 const model = {};
 
 model.table = 'ingredients';
-model.fields = ['ingredientID', 'ingredientName', 'ingredientUnit']
 
 model.buildCreateQuery = (req) => {
     return `INSERT INTO ${model.table} SET
